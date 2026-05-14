@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dra. Claudia Valeria Acuña — Abogada · Buenos Aires</title>
+  <meta name="description" content="Dra. Claudia Valeria Acuña, Abogada. Sucesiones, Familia, Divorcios, Laboral, Previsional, Indemnizaciones. Consulta online y presencial. Buenos Aires." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    :root {
+      --blue:      #004aab;
+      --blue-dk:   #003585;
+      --blue-lt:   #1a62c2;
+      --blue-pale: #e8f0fb;
+      --white:     #ffffff;
+      --off:       #f8faff;
+      --gray:      #64748b;
+      --gray-lt:   #94a3b8;
+      --border:    rgba(0,74,171,0.12);
+      --black:     #0f172a;
+      --font-serif: 'DM Serif Display', Georgia, serif;
+      --font-body:  'DM Sans', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-body); background: var(--white); color: var(--black); overflow-x: hidden; }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap');
+
+    /* ── LOGO SVG simulado ── */
+    .logo-mark { display: flex; align-items: center; gap: 0.6rem; }
+    .logo-circle { width: 44px; height: 44px; background: var(--blue); border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; position: relative; }
+    .logo-scale { color: var(--white); font-size: 0.9rem; line-height: 1; }
+    .logo-va { color: var(--white); font-family: 'Dancing Script', cursive; font-size: 0.72rem; font-weight: 700; line-height: 1; margin-top: 1px; }
+    .logo-text-name { font-family: var(--font-body); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; color: var(--blue); line-height: 1.1; }
+    .logo-text-sub { font-family: var(--font-body); font-size: 0.52rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gray); margin-top: 0.1rem; }
+
+    /* ── BOTONES ── */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; font-family: var(--font-body); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 1rem 2.2rem; cursor: pointer; border: none; transition: all 0.3s; }
+    .btn-blue { background: var(--blue); color: var(--white); }
+    .btn-blue:hover { background: var(--blue-dk); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,74,171,0.3); }
+    .btn-outline { background: transparent; color: var(--blue); border: 1.5px solid var(--blue); }
+    .btn-outline:hover { background: var(--blue); color: var(--white); transform: translateY(-2px); }
+    .btn-white { background: var(--white); color: var(--blue); }
+    .btn-white:hover { background: var(--off); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.12); }
+    .btn-outline-white { background: transparent; color: var(--white); border: 1.5px solid rgba(255,255,255,0.55); }
+    .btn-outline-white:hover { background: rgba(255,255,255,0.12); border-color: var(--white); transform: translateY(-2px); }
+
+    /* ── HEADER ── */
+    header { position: fixed; top: 0; left: 0; right: 0; z-index: 1002; padding: 1rem 5%; display: flex; align-items: center; justify-content: space-between; transition: background 0.4s, box-shadow 0.4s; }
+    header.scrolled { background: rgba(255,255,255,0.97); backdrop-filter: blur(16px); box-shadow: 0 1px 0 var(--border); }
+    .h-logo { opacity: 0; pointer-events: none; transition: opacity 0.4s; }
+    header.scrolled .h-logo { opacity: 1; pointer-events: auto; }
+    nav { display: flex; align-items: center; gap: 1.6rem; }
+    nav a { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.85); transition: color 0.25s; }
+    nav a:hover { color: var(--white); }
+    header.scrolled nav a { color: var(--gray); }
+    header.scrolled nav a:hover { color: var(--blue); }
+    .nav-cta { background: var(--white); color: var(--blue) !important; padding: 0.55rem 1.4rem; font-weight: 700; }
+    .nav-cta:hover { background: var(--off) !important; }
+    header.scrolled .nav-cta { background: var(--blue); color: var(--white) !important; }
+    header.scrolled .nav-cta:hover { background: var(--blue-dk) !important; }
+
+    /* Hamburger */
+    #hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; z-index: 1003; position: relative; }
+    #hamburger span { display: block; width: 22px; height: 2px; background: var(--white); transition: background 0.4s, transform 0.3s, opacity 0.3s; }
+    #hamburger.dark span { background: var(--blue); }
+    #hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    #hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    #hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    #mobile-nav { position: fixed; top: 0; left: 0; right: 0; background: var(--white); border-bottom: 3px solid var(--blue); padding: 80px 5% 2rem; display: flex; flex-direction: column; gap: 0; z-index: 1001; transform: translateY(-110%); transition: transform 0.38s cubic-bezier(0.4,0,0.2,1); box-shadow: 0 8px 24px rgba(0,74,171,0.1); }
+    #mobile-nav.open { transform: translateY(0); }
+    #mobile-nav a { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray); padding: 0.9rem 0; border-bottom: 1px solid var(--border); transition: color 0.25s; }
+    #mobile-nav a:last-child { border-bottom: none; color: var(--blue); font-weight: 700; }
+    #mobile-nav a:hover { color: var(--blue); }
+
+    /* ── HERO ── */
+    #hero { min-height: 100vh; background: var(--blue); display: flex; align-items: center; position: relative; overflow: hidden; }
+    #hero::before { content: ''; position: absolute; inset: 0; background-image: url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1800&q=80'); background-size: cover; background-position: center 30%; filter: grayscale(100%) brightness(0.3); opacity: 0.5; }
+    #hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(120deg, rgba(0,53,133,0.97) 0%, rgba(0,74,171,0.88) 55%, rgba(0,74,171,0.65) 100%); }
+    /* Elemento decorativo — círculos */
+    .hero-deco { position: absolute; right: 8%; top: 50%; transform: translateY(-50%); width: 380px; height: 380px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.08); z-index: 1; }
+    .hero-deco::before { content: ''; position: absolute; inset: 20px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.06); }
+    .hero-deco::after { content: ''; position: absolute; inset: 40px; border-radius: 50%; background: rgba(255,255,255,0.03); }
+    .hero-inner { position: relative; z-index: 2; max-width: 1100px; margin: 0 auto; padding: 0 5%; width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 4rem; align-items: center; }
+    .hero-left { }
+    .hero-badge { display: inline-flex; align-items: center; gap: 0.6rem; background: rgba(255,255,255,0.12); padding: 0.4rem 1rem; margin-bottom: 1.8rem; }
+    .hero-badge span { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.85); }
+    .hero-badge i { font-size: 0.75rem; color: rgba(255,255,255,0.6); }
+    h1.hero-h1 { font-family: var(--font-serif); font-size: clamp(2.4rem, 5vw, 4.8rem); font-weight: 400; color: var(--white); line-height: 1.08; margin-bottom: 1.4rem; }
+    h1.hero-h1 em { font-style: italic; color: rgba(255,255,255,0.62); }
+    .hero-slogan { font-size: 0.95rem; font-weight: 300; color: rgba(255,255,255,0.7); line-height: 1.88; max-width: 500px; margin-bottom: 2.4rem; }
+    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+    /* Foto abogada — pequeña y elegante */
+    .hero-foto { display: flex; flex-direction: column; align-items: center; gap: 1.2rem; }
+    .hero-foto-wrap { width: 200px; height: 240px; overflow: hidden; position: relative; border: 2px solid rgba(255,255,255,0.2); }
+    .hero-foto-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center top; filter: grayscale(20%); }
+    .hero-foto-wrap::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 40%; background: linear-gradient(to top, rgba(0,53,133,0.5) 0%, transparent 100%); }
+    .hero-foto-name { font-family: var(--font-serif); font-size: 0.88rem; font-style: italic; color: rgba(255,255,255,0.7); text-align: center; line-height: 1.4; }
+
+    /* ── TICKER ── */
+    .ticker-wrap { background: var(--blue-dk); overflow: hidden; padding: 0.82rem 0; border-top: 1px solid rgba(255,255,255,0.08); }
+    .ticker-track { display: flex; gap: 3rem; animation: ticker 32s linear infinite; width: max-content; }
+    .ticker-item { display: flex; align-items: center; gap: 0.85rem; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.45); white-space: nowrap; flex-shrink: 0; }
+    .ticker-dot { width: 4px; height: 4px; background: rgba(255,255,255,0.3); border-radius: 50%; flex-shrink: 0; }
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ── INTRO ── */
+    #intro { padding: 100px 5%; background: var(--white); position: relative; overflow: hidden; }
+    #intro::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(0,74,171,0.06) 1.5px, transparent 1.5px); background-size: 26px 26px; pointer-events: none; }
+    .intro-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 7rem; align-items: center; }
+    .intro-left h2 { font-family: var(--font-serif); font-size: clamp(2rem, 3.8vw, 3.6rem); font-weight: 400; color: var(--black); line-height: 1.1; margin-bottom: 0.5rem; }
+    .intro-left h2 em { font-style: italic; color: var(--blue); }
+    .intro-rule { width: 44px; height: 3px; background: var(--blue); display: block; margin: 1.2rem 0 1.8rem; }
+    .intro-left p { font-size: 0.92rem; color: var(--gray); line-height: 1.95; font-weight: 300; margin-bottom: 1rem; }
+    .intro-left p strong { color: var(--black); font-weight: 600; }
+    .intro-left .btn { margin-top: 0.8rem; }
+    /* Features lado derecho */
+    .intro-features { display: flex; flex-direction: column; gap: 1px; background: var(--border); }
+    .intro-feat { background: var(--white); padding: 1.6rem 2rem; display: flex; align-items: flex-start; gap: 1.2rem; transition: background 0.3s, padding-left 0.3s; }
+    .intro-feat:hover { background: var(--blue-pale); padding-left: 2.4rem; }
+    .intro-feat-icon { width: 38px; height: 38px; background: var(--blue); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .intro-feat-icon i { color: var(--white); font-size: 0.82rem; }
+    .intro-feat h4 { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--black); margin-bottom: 0.2rem; }
+    .intro-feat p { font-size: 0.84rem; color: var(--gray); line-height: 1.6; font-weight: 300; }
+
+    /* ── ÁREAS ── */
+    #areas { padding: 100px 5%; background: var(--blue); position: relative; overflow: hidden; }
+    #areas::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 28px 28px; }
+    #areas::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); }
+    .areas-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
+    .areas-header { text-align: center; margin-bottom: 4rem; }
+    .areas-header .eyebrow { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(255,255,255,0.55); display: block; margin-bottom: 0.7rem; }
+    .areas-header h2 { font-family: var(--font-serif); font-size: clamp(2rem, 3.8vw, 3.6rem); font-weight: 400; color: var(--white); }
+    .areas-header h2 em { font-style: italic; color: rgba(255,255,255,0.62); }
+    .areas-header-rule { width: 44px; height: 2px; background: rgba(255,255,255,0.3); display: block; margin: 1rem auto 0; }
+    .areas-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(255,255,255,0.08); }
+    .area-card { background: rgba(255,255,255,0.04); padding: 2.4rem 2rem; position: relative; overflow: hidden; transition: background 0.35s; }
+    .area-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: var(--white); transform: scaleX(0); transform-origin: left; transition: transform 0.4s cubic-bezier(0.4,0,0.2,1); }
+    .area-card:hover { background: rgba(255,255,255,0.09); }
+    .area-card:hover::after { transform: scaleX(1); }
+    .area-card-icon { width: 36px; height: 36px; background: rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; margin-bottom: 1.2rem; }
+    .area-card-icon i { color: rgba(255,255,255,0.8); font-size: 0.88rem; }
+    .area-card h3 { font-family: var(--font-body); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--white); margin-bottom: 0.8rem; }
+    .area-card p { font-size: 0.84rem; color: rgba(255,255,255,0.5); line-height: 1.72; font-weight: 300; }
+
+    /* ── CTA BAND ── */
+    #cta-band { background: var(--off); padding: 80px 5%; text-align: center; position: relative; overflow: hidden; border-top: 3px solid var(--blue); }
+    #cta-band::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(0,74,171,0.07) 1.5px, transparent 1.5px); background-size: 24px 24px; pointer-events: none; }
+    .cta-band-inner { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; }
+    .cta-band-inner blockquote { font-family: var(--font-serif); font-size: clamp(1.5rem, 3vw, 2.6rem); font-weight: 400; font-style: italic; color: var(--blue); margin-bottom: 0.8rem; line-height: 1.3; }
+    .cta-band-inner p { font-size: 0.92rem; color: var(--gray); margin-bottom: 2rem; font-weight: 300; }
+    .cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    /* ── CONTACTO ── */
+    #contacto { padding: 100px 5%; background: var(--white); position: relative; overflow: hidden; }
+    #contacto::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(0,74,171,0.05) 1.5px, transparent 1.5px); background-size: 26px 26px; pointer-events: none; }
+    .contacto-inner { max-width: 980px; margin: 0 auto; position: relative; z-index: 1; }
+    .contacto-header { text-align: center; margin-bottom: 4rem; }
+    .contacto-header .eyebrow { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--blue); display: block; margin-bottom: 0.7rem; }
+    .contacto-header h2 { font-family: var(--font-serif); font-size: clamp(2rem, 3.8vw, 3.6rem); font-weight: 400; color: var(--black); }
+    .contacto-header h2 em { font-style: italic; color: var(--blue); }
+    .contacto-header-rule { width: 44px; height: 3px; background: var(--blue); display: block; margin: 1rem auto; }
+    .contacto-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); }
+    .contacto-card { background: var(--white); padding: 2.4rem 2.8rem; }
+    .contacto-card h3 { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--blue); margin-bottom: 1.4rem; }
+    .c-items { display: flex; flex-direction: column; gap: 0.9rem; }
+    .c-item { display: flex; align-items: flex-start; gap: 0.8rem; }
+    .c-item i { color: var(--blue); font-size: 0.85rem; margin-top: 0.15rem; width: 16px; flex-shrink: 0; }
+    .c-item span { font-size: 0.88rem; color: var(--gray); font-weight: 300; line-height: 1.5; }
+    .c-item a { color: var(--gray); transition: color 0.25s; }
+    .c-item a:hover { color: var(--blue); }
+    /* Redes */
+    .redes-grid { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 2rem; }
+    .red-btn { display: flex; align-items: center; gap: 0.6rem; padding: 0.65rem 1.2rem; border: 1px solid var(--border); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; color: var(--blue); transition: all 0.28s; }
+    .red-btn:hover { background: var(--blue); color: var(--white); border-color: var(--blue); }
+    .red-btn i { font-size: 0.9rem; }
+
+    /* ── FOOTER ── */
+    footer { background: var(--blue-dk); padding: 48px 5% 24px; }
+    .footer-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; }
+    .footer-logo { }
+    .footer-logo .logo-text-name { color: var(--white); }
+    .footer-logo .logo-text-sub { color: rgba(255,255,255,0.45); }
+    .footer-right { display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; }
+    .footer-right p { font-size: 0.78rem; color: rgba(255,255,255,0.35); }
+    .footer-dev { font-size: 0.72rem; color: rgba(255,255,255,0.3); }
+    .footer-dev a { color: rgba(255,255,255,0.55); transition: color 0.25s; }
+    .footer-dev a:hover { color: var(--white); }
+
+    /* ── WA FLOAT ── */
+    .wa-float { position: fixed; bottom: 26px; right: 26px; width: 52px; height: 52px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 1.4rem; z-index: 999; animation: wapulse 2.5s infinite; opacity: 0; pointer-events: none; transition: opacity 0.4s, transform 0.3s; }
+    .wa-float.visible { opacity: 1; pointer-events: auto; }
+    .wa-float:hover { transform: scale(1.08); }
+    @keyframes wapulse { 0%,100% { box-shadow: 0 4px 18px rgba(37,211,102,0.3); } 50% { box-shadow: 0 4px 28px rgba(37,211,102,0.55), 0 0 0 7px rgba(37,211,102,0.07); } }
+
+    /* ── REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.75s cubic-bezier(0.4,0,0.2,1), transform 0.75s cubic-bezier(0.4,0,0.2,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-left { opacity: 0; transform: translateX(-24px); transition: opacity 0.75s cubic-bezier(0.4,0,0.2,1), transform 0.75s cubic-bezier(0.4,0,0.2,1); }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right { opacity: 0; transform: translateX(24px); transition: opacity 0.75s cubic-bezier(0.4,0,0.2,1), transform 0.75s cubic-bezier(0.4,0,0.2,1); }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+    .stagger-child { opacity: 0; transform: translateY(16px); transition: opacity 0.55s cubic-bezier(0.4,0,0.2,1), transform 0.55s cubic-bezier(0.4,0,0.2,1); }
+    .stagger-child.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .hero-inner { grid-template-columns: 1fr; text-align: center; }
+      .hero-foto { align-items: center; margin-top: 2.5rem; }
+      .hero-foto-wrap { width: 140px; height: 170px; margin: 0 auto; }
+      .intro-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .areas-grid { grid-template-columns: repeat(2, 1fr); }
+      .contacto-grid { grid-template-columns: 1fr; }
+      .hero-badge { justify-content: center; }
+      .hero-ctas { justify-content: center; }
+    }
+    @media (max-width: 768px) {
+      nav { display: none; }
+      #hamburger { display: flex; }
+      /* Header */
+      header { justify-content: center; }
+      .h-logo { position: static; opacity: 0; pointer-events: none; }
+      header.scrolled .h-logo { opacity: 1; pointer-events: auto; }
+      #hamburger { position: absolute; right: 5%; }
+      /* Hero */
+      #hero { padding-top: 80px; align-items: center; justify-content: center; }
+      .hero-inner { padding: 0 5%; text-align: center; }
+      .hero-ctas { justify-content: center; flex-direction: column; align-items: center; }
+      .hero-ctas .btn { min-width: 220px; }
+      .hero-badge { justify-content: center; }
+      .hero-slogan { max-width: 100%; }
+      /* Intro */
+      .intro-inner { text-align: center; }
+      .intro-rule { margin: 1.2rem auto; }
+      /* Areas */
+      .areas-grid { grid-template-columns: 1fr; }
+      .area-card { text-align: center; }
+      .area-card-icon { margin: 0 auto 1.2rem; }
+      /* CTA */
+      .cta-btns { flex-direction: column; align-items: center; }
+      /* Contacto */
+      .contacto-header { text-align: center; }
+      .contacto-card { text-align: center; }
+      .c-item { position: relative; justify-content: center; }
+      .c-item i { position: absolute; left: 0; }
+      .c-item span { text-align: center; padding: 0 1.4rem; }
+      .redes-grid { justify-content: center; }
+      /* Footer */
+      .footer-inner { flex-direction: column; align-items: center; text-align: center; gap: 1.2rem; }
+      .footer-logo { text-align: center; }
+      .footer-right { flex-direction: column; align-items: center; gap: 0.5rem; }
+      .footer-dev { text-align: center; }
+      #intro, #areas, #cta-band, #contacto { padding: 70px 5%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="h-logo">
+    <div class="logo-mark">
+      <div class="logo-circle">
+
+        <i class="fa-solid fa-scale-balanced logo-scale"></i>
+        <span class="logo-va">va</span>
+      </div>
+      <div class="logo-text">
+        <div class="logo-text-name">Valeria Acuña</div>
+        <div class="logo-text-sub">Abogada</div>
+      </div>
+    </div>
+  </div>
+  <nav>
+    <a href="#intro">Inicio</a>
+    <a href="#areas">&Aacute;reas</a>
+    <a href="#contacto">Contacto</a>
+    <a href="https://wa.me/5491156682634" target="_blank" class="nav-cta">Consultar</a>
+  </nav>
+  <button id="hamburger" aria-label="Men&uacute;"><span></span><span></span><span></span></button>
+</header>
+<nav id="mobile-nav">
+  <a href="#intro">Inicio</a>
+  <a href="#areas">&Aacute;reas de pr&aacute;ctica</a>
+  <a href="#contacto">Contacto</a>
+  <a href="https://wa.me/5491156682634" target="_blank">Consultar por WhatsApp</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-deco"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-badge"><i class="fa-solid fa-map-location-dot"></i><span>Buenos Aires &middot; Online y Presencial</span></div>
+      <h1 class="hero-h1">Dra. Claudia Valeria <em>Acu&ntilde;a</em></h1>
+      <p class="hero-slogan">Tu justicia es nuestra prioridad. Asesoramiento legal claro, humano y efectivo para que puedas tomar decisiones con seguridad.</p>
+      <div class="hero-ctas">
+        <a href="https://wa.me/5491156682634" target="_blank" class="btn btn-white">Consultar por WhatsApp</a>
+        <a href="#areas" class="btn btn-outline-white">Ver &aacute;reas</a>
+      </div>
+    </div>
+    <div class="hero-foto">
+      <div class="hero-foto-wrap">
+        <img src="./abogada.jpg" alt="Dra. Claudia Valeria Acu&ntilde;a" />
+      </div>
+      <div class="hero-foto-name">Dra. Claudia Valeria Acu&ntilde;a<br/><span style="font-size:0.7rem;font-family:var(--font-body);font-style:normal;letter-spacing:0.1em;opacity:0.6;">Abogada &middot; UBA</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <div class="ticker-item"><div class="ticker-dot"></div>Divorcios</div>
+    <div class="ticker-item"><div class="ticker-dot"></div>Sucesiones</div>
+    <div class="ticker-item"><div class="ticker-dot"></div>Derecho Laboral</div>
+    <div class="ticker-item"><div class="ticker-dot"></div>Defensa del Consumidor</div>
+    <div class="ticker-item"><div class="ticker-dot"></div>Alimentos</div>
+    <div class="ticker-item"><div class="ticker-dot"></div>Mediaciones</div>
+    <div class="ticker-item"><div class="ticker-dot"></div>ART</div>
+    <div class="ticker-item"><div class="ticker-dot"></div>Derecho Previsional</div>
+    <div class="ticker-item"><div class="ticker-dot"></div>Indemnizaciones</div>
+    <div class="ticker-item"><div class="ticker-dot"></div>Divorcios</div>
+    <div class="ticker-item"><div class="ticker-dot"></div>Sucesiones</div>
+    <div class="ticker-item"><div class="ticker-dot"></div>Derecho Laboral</div>
+    <div class="ticker-item"><div class="ticker-dot"></div>Defensa del Consumidor</div>
+    <div class="ticker-item"><div class="ticker-dot"></div>Alimentos</div>
+    <div class="ticker-item"><div class="ticker-dot"></div>Mediaciones</div>
+    <div class="ticker-item"><div class="ticker-dot"></div>ART</div>
+    <div class="ticker-item"><div class="ticker-dot"></div>Derecho Previsional</div>
+    <div class="ticker-item"><div class="ticker-dot"></div>Indemnizaciones</div>
+  </div>
+</div>
+
+<!-- INTRO -->
+<section id="intro">
+  <div class="intro-inner">
+    <div class="intro-left reveal-left">
+      <h2>Tu caso es <em>mi prioridad.</em></h2>
+      <div class="intro-rule"></div>
+      <p>Soy abogada con ejercicio en Buenos Aires, brindando asesoramiento legal de manera <strong>presencial y online</strong>.</p>
+      <p>Problemas legales, tr&aacute;mites complejos o conflictos que parecen no tener soluci&oacute;n&hellip; Todo tiene un punto de partida. En mi estudio jur&iacute;dico te escucho, analizo tu situaci&oacute;n y te oriento paso a paso.</p>
+      <p>Somos un equipo de abogados especializados en distintas &aacute;reas del Derecho. Tomar decisiones informado marca la diferencia.</p>
+      <a href="https://wa.me/5491156682634" target="_blank" class="btn btn-blue" style="margin-top:0.8rem;">Consultar ahora</a>
+    </div>
+    <div class="intro-features reveal-right" style="transition-delay:0.12s">
+      <div class="intro-feat">
+        <div class="intro-feat-icon"><i class="fa-solid fa-laptop"></i></div>
+        <div><h4>Online y Presencial</h4><p>Atendemos consultas de forma virtual o en persona en Buenos Aires, seg&uacute;n tu comodidad.</p></div>
+      </div>
+      <div class="intro-feat">
+        <div class="intro-feat-icon"><i class="fa-solid fa-user-shield"></i></div>
+        <div><h4>Atenci&oacute;n personalizada</h4><p>Cada caso es &uacute;nico. Te acompa&ntilde;amos en cada etapa con claridad y compromiso.</p></div>
+      </div>
+      <div class="intro-feat">
+        <div class="intro-feat-icon"><i class="fa-solid fa-comments"></i></div>
+        <div><h4>Comunicaci&oacute;n clara</h4><p>Sin tecnicismos innecesarios. Entend&eacute; tu situaci&oacute;n legal y tom&aacute; decisiones con confianza.</p></div>
+      </div>
+      <div class="intro-feat">
+        <div class="intro-feat-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+        <div><h4>Equipo especializado</h4><p>Abogados con formaci&oacute;n en distintas ramas del derecho para cubrir todo tipo de consultas.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ÁREAS -->
+<section id="areas">
+  <div class="areas-inner">
+    <div class="areas-header reveal">
+      <span class="eyebrow">Especialidades</span>
+      <h2>&Aacute;reas de <em>pr&aacute;ctica</em></h2>
+      <div class="areas-header-rule"></div>
+    </div>
+    <div class="areas-grid reveal">
+      <div class="area-card stagger-child">
+        <div class="area-card-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+        <h3>Derecho de Familia</h3>
+        <p>Divorcios, alimentos, cuidado personal de hijos, uni&oacute;n convivencial y adopci&oacute;n.</p>
+      </div>
+      <div class="area-card stagger-child">
+        <div class="area-card-icon"><i class="fa-solid fa-scroll"></i></div>
+        <h3>Sucesiones</h3>
+        <p>Tramitaci&oacute;n de herencias, declaratorias de herederos y divisi&oacute;n de bienes.</p>
+      </div>
+      <div class="area-card stagger-child">
+        <div class="area-card-icon"><i class="fa-solid fa-briefcase"></i></div>
+        <h3>Derecho Laboral</h3>
+        <p>Despidos, indemnizaciones, reclamos laborales, accidentes de trabajo y ART.</p>
+      </div>
+      <div class="area-card stagger-child">
+        <div class="area-card-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <h3>Defensa del Consumidor</h3>
+        <p>Reclamos por productos defectuosos, publicidad enga&ntilde;osa y derechos del consumidor.</p>
+      </div>
+      <div class="area-card stagger-child">
+        <div class="area-card-icon"><i class="fa-solid fa-handshake"></i></div>
+        <h3>Mediaciones</h3>
+        <p>Resoluci&oacute;n alternativa de conflictos mediante mediaci&oacute;n prejudicial y extrajudicial.</p>
+      </div>
+      <div class="area-card stagger-child">
+        <div class="area-card-icon"><i class="fa-solid fa-umbrella"></i></div>
+        <h3>Previsional e Indemnizaciones</h3>
+        <p>Jubilaciones, pensiones, reclamos previsionales e indemnizaciones por accidentes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section id="cta-band">
+  <div class="cta-band-inner reveal">
+    <blockquote>&ldquo;Tu justicia es nuestra prioridad.&rdquo;</blockquote>
+    <p>Consult&aacute; tu caso con una abogada especializada. Te escuchamos y orientamos paso a paso.</p>
+    <div class="cta-btns">
+      <a href="https://wa.me/5491156682634" target="_blank" class="btn btn-blue">Escribir por WhatsApp</a>
+      <a href="#areas" class="btn btn-outline">Ver &aacute;reas de pr&aacute;ctica</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="contacto-inner">
+    <div class="contacto-header reveal">
+      <span class="eyebrow">Contacto</span>
+      <h2>Consult&aacute; <em>tu caso</em></h2>
+      <div class="contacto-header-rule"></div>
+    </div>
+    <div class="contacto-grid reveal">
+      <div class="contacto-card">
+        <h3>Datos de contacto</h3>
+        <div class="c-items">
+          <div class="c-item">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span><a href="https://wa.me/5491156682634">11 5668-2634</a></span>
+          </div>
+          <div class="c-item">
+            <i class="fa-solid fa-map-location-dot"></i>
+            <span>Buenos Aires, Argentina</span>
+          </div>
+          <div class="c-item">
+            <i class="fa-solid fa-laptop"></i>
+            <span>Consultas online y presenciales</span>
+          </div>
+        </div>
+      </div>
+      <div class="contacto-card">
+        <h3>Redes sociales</h3>
+        <div class="c-items">
+          <div class="c-item">
+            <i class="fa-brands fa-instagram"></i>
+            <span><a href="https://www.instagram.com/abogada.vale.a" target="_blank">@abogada.vale.a</a></span>
+          </div>
+        </div>
+        <div class="redes-grid" style="margin-top:1.6rem;">
+          <a href="https://wa.me/5491156682634" target="_blank" class="red-btn"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+          <a href="https://www.instagram.com/abogada.vale.a" target="_blank" class="red-btn"><i class="fa-brands fa-instagram"></i> Instagram</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <div class="logo-mark">
+        <div class="logo-circle">
+  
+          <i class="fa-solid fa-scale-balanced logo-scale"></i>
+          <span class="logo-va">va</span>
+        </div>
+        <div class="logo-text footer-logo">
+          <div class="logo-text-name">Valeria Acuña</div>
+          <div class="logo-text-sub">Buenos Aires &middot; Argentina</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-right">
+      <p>&copy; 2026 Dra. Claudia Valeria Acu&ntilde;a. Todos los derechos reservados.</p>
+      <span class="footer-dev">Desarrollado por <a href="https://www.instagram.com/sageedev/" target="_blank">@sageeDev</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- WA FLOAT -->
+<a href="https://wa.me/5491156682634" target="_blank" class="wa-float" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+
+<script>
+  // HEADER
+  const header = document.querySelector('header');
+  const waFloat = document.querySelector('.wa-float');
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY > 60;
+    header.classList.toggle('scrolled', scrolled);
+    waFloat.classList.toggle('visible', window.scrollY > window.innerHeight * 0.7);
+    if (!mNav.classList.contains('open')) {
+      hbg.classList.toggle('dark', scrolled);
+    }
+  });
+
+  // HAMBURGER
+  const hbg = document.getElementById('hamburger');
+  const mNav = document.getElementById('mobile-nav');
+  hbg.addEventListener('click', () => {
+    const open = !mNav.classList.contains('open');
+    hbg.classList.toggle('open', open);
+    hbg.classList.toggle('dark', open);
+    mNav.classList.toggle('open', open);
+  });
+  document.querySelectorAll('#mobile-nav a').forEach(a => a.addEventListener('click', () => {
+    hbg.classList.remove('open', 'dark');
+    mNav.classList.remove('open');
+  }));
+
+  // REVEAL
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('visible');
+      e.target.querySelectorAll('.stagger-child').forEach((child, i) => {
+        child.style.transitionDelay = (i * 0.1) + 's';
+        child.classList.add('visible');
+      });
+      obs.unobserve(e.target);
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
